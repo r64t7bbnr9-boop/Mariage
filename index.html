@@ -160,7 +160,7 @@ h2:after{animation:sway 4s ease-in-out infinite}
 <body>
 <div class="fx" id="fx" aria-hidden="true"></div>
 
-<nav id="nav" aria-label="Menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#galerie">Photos</a><a href="#wishlist">Cadeaux</a><a href="#confirmer">Présence</a></nav>
+<nav id="nav" aria-label="Menu"><a href="#accueil">Accueil</a><a href="#programme">Programme</a><a href="#galerie">Photos</a><a href="#confirmer">Présence</a></nav>
 <header class="hero" id="accueil">
   <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
   <div class="frame"><span class="fl a">❀</span><span class="fl b">✿</span><span class="fl c">❀</span><div class="arch"><img src="hero.jpg" alt="Lôis et Franck, côte à côte, souriants" fetchpriority="high"></div></div>
@@ -204,22 +204,9 @@ h2:after{animation:sway 4s ease-in-out infinite}
   </div>
 </section>
 
-<section class="band" id="wishlist">
-  <h2>Notre liste de mariage</h2>
-  <p class="sub">Si vous souhaitez nous faire un cadeau</p>
-  <div class="wl" id="wl"></div>
-</section>
-
-<section id="don">
-  <h2>Une petite enveloppe ?</h2>
-  <p class="sub">Un don en espèces nous aidera aussi à compléter notre installation</p>
-  <div class="don">
-    <p>Merci pour votre générosité. Vous pouvez envoyer votre don par Mobile Money :</p>
-    <div class="num"><div><small>Orange Money</small><b>692 74 18 71</b></div><button class="btn alt" data-copy="692741871">Copier</button></div>
-    <div class="num"><div><small>Orange Money</small><b>691 76 20 43</b></div><button class="btn alt" data-copy="691762043">Copier</button></div>
-    <div class="num"><div><small>MTN Money</small><b>683 23 35 41</b></div><button class="btn alt" data-copy="683233541">Copier</button></div>
-    <p class="nb">Aucune obligation : votre présence compte avant tout.</p>
-  </div>
+<section class="band" id="cadeau">
+  <h2>Votre présence est notre plus beau cadeau</h2>
+  <p class="sub">Merci de partager avec nous cette journée</p>
 </section>
 
 <section class="band" id="confirmer">
@@ -252,26 +239,10 @@ h2:after{animation:sway 4s ease-in-out infinite}
 
 <script>
 /* ===== À MODIFIER FACILEMENT ===== */
-var WISH={
- "Cuisine & art de la table":["Set de verres, tasses et mugs","Verres à eau et verres à vin élégants","Assiettes et bols","Saladier","Lot de plats cassables","Ustensiles de cuisine","Poêle Tefal","Boîtes de conservation hermétiques en verre","Thermos"],
- "Électroménager":["Cuisinière à gaz","Petit frigo","Four à charbon","Rice cooker","Friteuse sans huile (type Air Fryer)","Bouilloire électrique","Blender / robot mixeur (pour fruits)","Fer à repasser","Ventilateur","TV LED"],
- "Linge & décoration":["Draps et taies d’oreiller","Couette toutes saisons & oreillers ergonomiques à mémoire de forme","Ensemble de serviettes de bain","Rideaux","Panier à linge","Séchoir à linge pliable grand format","Diffuseur d’huiles essentielles avec éclairage d’ambiance"],
- "Énergie & connectivité":["Box wifi","Onduleur avec batteries","Régulateur de tension","Multiprise avec parafoudre","Power bank","Lampe ou ampoule rechargeable","Enceinte Bluetooth"],
- "Beauté & style":["Parfums","Montres assorties","Sèche-cheveux","Tondeuse électrique"]};
-var ICO={"Cuisine & art de la table":"🍽️","Électroménager":"⚡","Linge & décoration":"🛏️","Énergie & connectivité":"🔌","Beauté & style":"💄"};
 var NUM1="237691762043", NUM2="237692741871";   // Franck, Lôis
 var DATE=new Date("2026-12-19T13:30:00+01:00");  // heure de Douala
 /* ================================= */
 var $=function(i){return document.getElementById(i)};
-// Wish list
-var wl=$("wl");
-Object.keys(WISH).forEach(function(k){
-  var d=document.createElement("div");d.className="cat";
-  var h=document.createElement("h3");h.textContent=(ICO[k]||"")+" "+k;d.appendChild(h);
-  var u=document.createElement("ul");
-  WISH[k].forEach(function(t){var l=document.createElement("li");l.textContent=t;u.appendChild(l)});
-  d.appendChild(u);wl.appendChild(d);
-});
 // Compte à rebours
 function tick(){
   var s=Math.max(0,Math.floor((DATE-new Date())/1000)),
@@ -296,11 +267,6 @@ function send(num){
 $("w1").onclick=function(){send(NUM1)};$("w2").onclick=function(){send(NUM2)};
 $("f").onsubmit=function(e){e.preventDefault()};
 // Copier
-document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){
-  var v=b.dataset.copy,ok=function(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier"},1800)};
-  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(ok,function(){})}
-  else{var a=document.createElement("textarea");a.value=v;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){}a.remove()}
-}});
 // Galerie agrandie
 var lb=$("lb");document.querySelectorAll("#gal img").forEach(function(g){g.onclick=function(){lb.firstElementChild.src=g.src;lb.firstElementChild.alt=g.alt;lb.className="on"}});
 lb.onclick=function(){lb.className=""};document.onkeydown=function(e){if(e.key=="Escape")lb.className=""};
